@@ -222,7 +222,7 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
           <li data-t="p1b">Dimensões: 21 × 14,8 cm (A5)</li>
           <li data-t="p2">Encadernação com arame, para usar como bloco de notas ou pendurado</li>
           <li data-t="p3">Frete calculado na página de pagamento</li>
-          <li data-t="p4">Envio para Portugal e países da União Europeia</li>
+          <li data-t="p4">Envio para Portugal, países da União Europeia e Brasil</li>
         </ul>
         <a class="btn" href="#" data-buy="impresso"><span data-t="buyPrint">Comprar calendário impresso</span></a>
         <p class="notice" data-notice="impresso" data-t="noLink">O link de pagamento ainda não foi configurado.</p>
@@ -248,8 +248,8 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
 <section class="band faq" id="duvidas">
   <div class="wrap">
     <h2 data-t="faqTitle">Dúvidas</h2>
-    <details><summary data-t="q1">Para quais países vocês enviam o calendário impresso?</summary><p data-t="a1">Para Portugal e os países da União Europeia. O valor do frete é calculado na página de pagamento, antes de você confirmar a compra.</p></details>
-    <details><summary data-t="q2">Posso comprar do Brasil ou dos Estados Unidos?</summary><p data-t="a2">Sim, a versão digital: você recebe o PDF por email e imprime em casa ou numa gráfica perto de você. O calendário impresso, por enquanto, só é enviado para Portugal e a União Europeia.</p></details>
+    <details><summary data-t="q1">Para quais países vocês enviam o calendário impresso?</summary><p data-t="a1">Para Portugal, os países da União Europeia e o Brasil. O valor do frete é calculado na página de pagamento, antes de você confirmar a compra. Nos envios para o Brasil, a alfândega pode cobrar imposto de importação na entrega, pago por quem recebe.</p></details>
+    <details><summary data-t="q2">Posso comprar do Brasil ou dos Estados Unidos?</summary><p data-t="a2">Do Brasil, sim, as duas versões: o preço aparece convertido para reais no pagamento, e o impresso é enviado de Portugal. Dos Estados Unidos e de outros países, por enquanto só a versão digital.</p></details>
     <details><summary data-t="q3">Como recebo a versão digital?</summary><p data-t="a3">Logo após o pagamento, você recebe um email com o link para baixar o PDF. Confira também a caixa de spam.</p></details>
     <details><summary data-t="q4">Posso imprimir o PDF mais de uma vez?</summary><p data-t="a4">Pode, para uso pessoal: imprima de novo quando quiser colorir outra vez. A revenda e a distribuição do arquivo não são permitidas.</p></details>
   </div>
@@ -301,8 +301,8 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
 /* ======= CONFIGURAR AQUI / SET UP HERE =======
    Cole os links de pagamento do Stripe (começam com https://buy.stripe.com/) */
 const STRIPE_LINKS = {
-  impresso: "https://buy.stripe.com/28E00jaqQcXo4Otdo04F200",
-  digital: "https://buy.stripe.com/4gM00jgPe4qSdkZes44F201"
+  impresso: "",
+  digital: ""
 };
 /* ============================================ */
 
@@ -327,14 +327,14 @@ const EN = {
   buyTitle:"Choose your calendar", buyText:"Payment happens on Stripe's secure checkout page. Your card details never pass through this site.",
   pTitle:"Printed calendar", plusShip:"+ shipping",
   p1:"13 sheets of illustrations and monthly grids with space for notes", p1b:"Size: 21 × 14.8 cm (A5, 8.3 × 5.8 in)", p2:"Wire binding, to use as a notepad or hang on the wall",
-  p3:"Shipping calculated at checkout", p4:"Ships to Portugal and the European Union",
+  p3:"Shipping calculated at checkout", p4:"Ships to Portugal, the European Union and Brazil",
   buyPrint:"Buy printed calendar", noLink:"The payment link hasn't been set up yet.",
   dTitle:"Digital calendar (PDF)", d1:"High-resolution PDF to print in A4 or A5 (set it when you print)", d1b:"13 sheets of illustrations and monthly grids with space for notes",
   d2:"Emailed right after payment", d3:"Print at home as often as you like, for personal use", d4:"Available worldwide",
   buyDigital:"Buy digital version", payWith:"Pay with", card:"Card",
   faqTitle:"Questions",
-  q1:"Which countries do you ship the printed calendar to?", a1:"To Portugal and the European Union. Shipping is calculated on the checkout page before you confirm your order.",
-  q2:"Can I buy from the US or Brazil?", a2:"Yes, the digital version: you get the PDF by email and print it at home or at a local print shop. For now, the printed calendar only ships to Portugal and the European Union.",
+  q1:"Which countries do you ship the printed calendar to?", a1:"To Portugal, the European Union and Brazil. Shipping is calculated on the checkout page before you confirm your order. For Brazil, customs may charge import tax on delivery, paid by the recipient.",
+  q2:"Can I buy from the US or Brazil?", a2:"From Brazil, yes, both versions: checkout shows the price in your currency and the printed calendar ships from Portugal. From the US and other countries, for now only the digital version is available.",
   q3:"How do I get the digital version?", a3:"Right after payment you'll get an email with a link to download the PDF. Check your spam folder too.",
   q4:"Can I print the PDF more than once?", a4:"Yes, for personal use: print it again whenever you want to color it anew. Reselling or sharing the file isn't allowed.",
   human2:"illustrations made by a human", lPrivacy:"Privacy policy", lTerms:"Terms of sale", lBook:"Complaints Book (Portugal)",
