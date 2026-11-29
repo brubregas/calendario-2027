@@ -27,6 +27,24 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 - A senha e o link do PDF ficam **só** na mensagem de confirmação do Payment Link do digital. Nunca os ponha no repositório.
 - Reembolsos: pelo painel (Payments → Refund) ou pela API (`PostRefunds` com o `payment_intent`). A taxa do Stripe não é devolvida.
 
+## Estatísticas (PostHog)
+- Projeto PostHog na região EU (eu.posthog.com), id `373853`. A chave `phc_…` está no snippet do `<head>`. É **pública por natureza** (só envia eventos), por isso pode estar no repositório. Nunca ponha aqui uma `phx_…` (personal API key).
+- **Sem cookies e sem banner:** `cookieless_mode: "always"`, IP descartado, session replay e surveys desligados. Não guarde nada no dispositivo do visitante além da preferência de língua (`cal-lang`) e do opt-out (`cal-analytics-off`). Se mudar isto, a política de privacidade (PT e EN) tem de mudar também, e pode passar a ser preciso um banner de consentimento.
+- O PostHog não carrega em `file://`, em `localhost`, com "Do Not Track" ligado, nem se o visitante clicou em "Não quero ser medido" (botão `[data-analytics-toggle]` na política de privacidade).
+- Use sempre `track(evento, props)`. Este helper não faz nada quando as estatísticas estão desligadas e nunca quebra o site.
+- Eventos personalizados:
+  - `buy_clicked` (product, price_eur, checkout_ref, source_section)
+  - `cta_clicked` (hero_print / hero_digital / locked_tile)
+  - `section_viewed`
+  - `carousel_navigated`
+  - `faq_opened`
+  - `language_changed`
+  - `legal_opened`
+  - `checkout_returned` (voltou do Stripe com "voltar")
+  - A super-propriedade `lang` acompanha todos os eventos. Pageview, pageleave (tempo e scroll) e autocapture são automáticos.
+- Em cada clique de compra, o site gera um `checkout_ref` aleatório e envia-o ao Stripe como `client_reference_id`. Isso permite cruzar cliques com vendas quando a fonte Stripe for ligada no PostHog (ainda não está). Quem estiver em EN recebe também `locale=en` no checkout.
+- Em testes headless, o PostHog descarta os eventos por detetar um bot. Para testar, injete `opt_out_useragent_filter: true` só no teste, nunca no site.
+
 ## Segurança
 - O repositório é público e o site é estático: **tudo o que estiver aqui é visível para qualquer pessoa**. Os Payment Links são públicos por natureza.
 - Nunca faça commit de chaves (`sk_`, `rk_`, `whsec_`), senhas, `.env` ou dados de clientes. Este projeto não precisa de chaves de API. Se um dia for preciso backend (por exemplo, entrega automática do PDF por webhook), ele tem de ficar fora do GitHub Pages, com as chaves em variáveis de ambiente desse serviço.
