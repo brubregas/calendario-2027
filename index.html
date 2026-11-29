@@ -137,6 +137,29 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
 .fill{background:color-mix(in srgb,var(--y) 70%,transparent);color:#151515;border-radius:4px;padding:0 4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
+<script>
+/* PostHog: estatísticas anónimas, sem cookies (cookieless_mode), dados na UE.
+   A chave phc_ é pública por natureza: só permite enviar eventos. */
+(function(){
+  window.__calAnalytics = false;
+  var off = false; try{ off = localStorage.getItem("cal-analytics-off")==="1"; }catch(e){}
+  var local = location.protocol==="file:" || /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
+  if(off || local || navigator.doNotTrack==="1" || window.doNotTrack==="1") return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id alias set_config startSessionRecording stopSessionRecording captureException get_property getSessionProperty opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_q3dvyrbGjZTCG9JXEssGPZRPmaaPApNmTxM3EtpwJew7", {
+    api_host: "https://eu.i.posthog.com",
+    cookieless_mode: "always",
+    person_profiles: "identified_only",
+    capture_pageview: true,
+    capture_pageleave: true,
+    autocapture: true,
+    disable_session_recording: true,
+    disable_surveys: true,
+    respect_dnt: true
+  });
+  window.__calAnalytics = true;
+})();
+</script>
 </head>
 <body>
 
@@ -169,7 +192,7 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
       <h1 data-t="h1">Um ano para colorir, uma palavra por mês</h1>
       <p class="lede" data-t="lede">Um calendário 2027 desenhado à mão: 12 ilustrações para colorir, cada uma com uma palavra de intenção para acompanhar o ciclo do ano.</p>
       <div class="ctas">
-        <a class="btn main" href="#comprar"><span data-t="ctaPrint">Comprar calendário impresso</span><span class="price">· 26 €</span></a>
+        <a class="btn main" href="#comprar"><span data-t="ctaPrint">Comprar calendário impresso</span><span class="price">· 26,90 €</span></a>
         <a class="btn" href="#comprar"><span data-t="ctaDigital">Comprar versão digital</span><span class="price">· 12 €</span></a>
       </div>
       <p class="tiny" data-t="human">ilustrações feitas por humano · @brubregas</p>
@@ -216,13 +239,13 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
     <div class="cards">
       <article class="card">
         <h3 data-t="pTitle">Calendário impresso</h3>
-        <div class="prices"><span class="now">26 €</span><span class="plus" data-t="plusShip">+ frete</span></div>
+        <div class="prices"><span class="now">26,90 €</span><span class="plus" data-t="plusShip">+ 4 € de envio</span></div>
         <ul>
           <li data-t="p1">13 folhas de ilustrações e grades do mês com espaço para notas</li>
           <li data-t="p1b">Dimensões: 21 × 14,8 cm (A5)</li>
           <li data-t="p2">Encadernação com arame, para usar como bloco de notas ou pendurado</li>
-          <li data-t="p3">Frete calculado na página de pagamento</li>
-          <li data-t="p4">Envio para Portugal, países da União Europeia e Brasil</li>
+          <li data-t="p3">Envio fixo de 4 € para Portugal e União Europeia</li>
+          <li data-t="p4">Envio para Portugal e países da União Europeia</li>
         </ul>
         <a class="btn" href="#" data-buy="impresso"><span data-t="buyPrint">Comprar calendário impresso</span></a>
         <p class="notice" data-notice="impresso" data-t="noLink">O link de pagamento ainda não foi configurado.</p>
@@ -233,7 +256,7 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
         <ul>
           <li data-t="d1">PDF em alta resolução para impressão em A4 ou A5 (configure na hora de imprimir)</li>
           <li data-t="d1b">13 folhas de ilustrações e grades do mês com espaço para notas</li>
-          <li data-t="d2">Enviado por email logo após o pagamento</li>
+          <li data-t="d2">Link para baixar logo após o pagamento, e enviado também por email</li>
           <li data-t="d3">Imprima em casa quantas vezes quiser, para uso pessoal</li>
           <li data-t="d4">Disponível para qualquer país</li>
         </ul>
@@ -241,16 +264,16 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
         <p class="notice" data-notice="digital" data-t="noLink">O link de pagamento ainda não foi configurado.</p>
       </article>
     </div>
-    <div class="pay"><span class="tiny" style="color:#2b2f45" data-t="payWith">Pague com</span><span class="chip" data-t="card">Cartão</span><span class="chip">MB WAY</span><span class="chip">Pix</span><span class="chip">Apple Pay</span><span class="chip">Google Pay</span></div>
+    <div class="pay"><span class="tiny" style="color:#2b2f45" data-t="payWith">Pague com</span><span class="chip" data-t="card">Cartão</span><span class="chip">MB WAY</span><span class="chip">Pix</span><span class="chip">Apple Pay</span></div>
   </div>
 </section>
 
 <section class="band faq" id="duvidas">
   <div class="wrap">
     <h2 data-t="faqTitle">Dúvidas</h2>
-    <details><summary data-t="q1">Para quais países vocês enviam o calendário impresso?</summary><p data-t="a1">Para Portugal, os países da União Europeia e o Brasil. O valor do frete é calculado na página de pagamento, antes de você confirmar a compra. Nos envios para o Brasil, a alfândega pode cobrar imposto de importação na entrega, pago por quem recebe.</p></details>
-    <details><summary data-t="q2">Posso comprar do Brasil ou dos Estados Unidos?</summary><p data-t="a2">Do Brasil, sim, as duas versões: o preço aparece convertido para reais no pagamento, e o impresso é enviado de Portugal. Dos Estados Unidos e de outros países, por enquanto só a versão digital.</p></details>
-    <details><summary data-t="q3">Como recebo a versão digital?</summary><p data-t="a3">Logo após o pagamento, você recebe um email com o link para baixar o PDF. Confira também a caixa de spam.</p></details>
+    <details><summary data-t="q1">Para quais países vocês enviam o calendário impresso?</summary><p data-t="a1">Para Portugal e os países da União Europeia. O envio custa 4 €, para qualquer um desses países.</p></details>
+    <details><summary data-t="q2">Posso comprar do Brasil ou dos Estados Unidos?</summary><p data-t="a2">Sim, a versão digital: você recebe o PDF por email e imprime em casa ou numa gráfica perto de você. O calendário impresso, por enquanto, só é enviado para Portugal e a União Europeia.</p></details>
+    <details><summary data-t="q3">Como recebo a versão digital?</summary><p data-t="a3">Logo após o pagamento, a página de confirmação mostra o link para baixar o PDF. Você também recebe o link por email em até 2 horas; confira a caixa de spam.</p></details>
     <details><summary data-t="q4">Posso imprimir o PDF mais de uma vez?</summary><p data-t="a4">Pode, para uso pessoal: imprima de novo quando quiser colorir outra vez. A revenda e a distribuição do arquivo não são permitidas.</p></details>
   </div>
 </section>
@@ -270,12 +293,16 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
     <section id="privacy">
       <h3 data-t="lPrivacy">Política de privacidade</h3>
       <div data-lang="pt">
-        <p>Este site não usa cookies de rastreamento e não recolhe dados por si. Os pagamentos são feitos na página do Stripe (Stripe Payments Europe, Ltd.), que trata os dados de pagamento; os dados do cartão nunca chegam até nós.</p>
+        <p>Este site não usa cookies nem guarda identificadores no seu dispositivo; guarda apenas a sua preferência de língua. Os pagamentos são feitos na página do Stripe (Stripe Payments Europe, Ltd.), que trata os dados de pagamento; os dados do cartão nunca chegam até nós.</p>
+        <p><b>Estatísticas:</b> para perceber como o site é usado e melhorá-lo, recolhemos estatísticas anónimas com o PostHog (PostHog Inc., dados alojados na União Europeia): páginas e secções vistas, cliques, tempo na página, tipo de dispositivo e navegador, país aproximado e origem da visita. Não usamos cookies, o endereço IP é descartado e não conseguimos saber quem visitou o site. Quando clica para comprar, enviamos ao Stripe um código aleatório que liga a compra à visita, sem nenhum dado pessoal. A base legal é o nosso interesse legítimo em melhorar o site (art.º 6.º, n.º 1, alínea f) do RGPD), e estes dados são guardados até 12 meses. Também respeitamos a opção “Do Not Track” do seu navegador.</p>
+        <p><button type="button" class="link" data-analytics-toggle></button></p>
         <p>Recebemos apenas o necessário para entregar a compra e emitir a fatura: nome, email e, na versão impressa, a morada de entrega. Esses dados não são usados para marketing sem o seu consentimento e são guardados apenas pelo tempo exigido por lei.</p>
         <p>Você pode pedir acesso, correção ou eliminação dos seus dados enviando um email para bregas.arts@gmail.com, e tem o direito de reclamar à CNPD (cnpd.pt).</p>
       </div>
       <div data-lang="en" hidden>
-        <p>This site uses no tracking cookies and collects no data itself. Payments are handled on Stripe's checkout page (Stripe Payments Europe, Ltd.); your card details never reach us.</p>
+        <p>This site uses no cookies and stores no identifiers on your device; it only remembers your language choice. Payments are handled on Stripe's checkout page (Stripe Payments Europe, Ltd.); your card details never reach us.</p>
+        <p><b>Statistics:</b> to understand how the site is used and improve it, we collect anonymous statistics with PostHog (PostHog Inc., data hosted in the European Union): pages and sections viewed, clicks, time on page, device and browser type, approximate country and where the visit came from. We use no cookies, your IP address is discarded and we cannot tell who visited the site. When you click to buy, we send Stripe a random code that links the purchase to the visit, with no personal data. The legal basis is our legitimate interest in improving the site (Art. 6(1)(f) GDPR), and this data is kept for up to 12 months. We also honour your browser's “Do Not Track” setting.</p>
+        <p><button type="button" class="link" data-analytics-toggle></button></p>
         <p>We only receive what we need to deliver your order and issue an invoice: name, email and, for the printed version, your shipping address. We never use it for marketing without your consent and keep it only as long as the law requires.</p>
         <p>You can ask to access, correct or delete your data by emailing bregas.arts@gmail.com, and you may complain to the Portuguese data protection authority, CNPD (cnpd.pt).</p>
       </div>
@@ -284,12 +311,12 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
       <h3 data-t="lTerms">Termos de venda</h3>
       <div data-lang="pt">
         <p><b>Impresso:</b> em até 7 dias úteis, a partir de 15/12/2026. Você pode desistir da compra em até 14 dias após receber; o calendário deve ser devolvido sem uso, e o frete de devolução fica a seu cargo. Em caso de não recebimento ou caso de produto danificado, entre em contato através do email bregas.arts@gmail.com para avaliarmos o caso e poderá receber reembolso integral.</p>
-        <p><b>Digital:</b> o PDF é enviado logo após a confirmação do pagamento, podendo recebê-lo em até 2 horas.</p>
+        <p><b>Digital:</b> o link para baixar o PDF aparece na página de confirmação logo após o pagamento e é enviado também por email, em até 2 horas.</p>
         <p>Em caso de litígio, você pode recorrer a uma entidade de resolução alternativa de litígios de consumo (mais informação em consumidor.gov.pt) e ao Livro de Reclamações Eletrónico.</p>
       </div>
       <div data-lang="en" hidden>
         <p><b>Printed:</b> within 7 business days, starting 15/12/2026. You may cancel your purchase within 14 days of delivery; the calendar must be returned unused, and return shipping is at your expense. If your order does not arrive or arrives damaged, contact us at bregas.arts@gmail.com so we can look into it, and you may receive a full refund.</p>
-        <p><b>Digital:</b> the PDF is sent right after payment is confirmed; you should receive it within 2 hours.</p>
+        <p><b>Digital:</b> the PDF download link appears on the confirmation page right after payment and is also emailed to you within 2 hours.</p>
         <p>In case of a dispute, you may turn to an alternative consumer dispute resolution body (see consumidor.gov.pt) and to Portugal's Electronic Complaints Book.</p>
       </div>
     </section>
@@ -301,8 +328,8 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
 /* ======= CONFIGURAR AQUI / SET UP HERE =======
    Cole os links de pagamento do Stripe (começam com https://buy.stripe.com/) */
 const STRIPE_LINKS = {
-  impresso: "",
-  digital: ""
+  impresso: "https://buy.stripe.com/28E00jaqQcXo4Otdo04F200",
+  digital: "https://buy.stripe.com/4gM00jgPe4qSdkZes44F201"
 };
 /* ============================================ */
 
@@ -325,17 +352,17 @@ const EN = {
   f3:"Printed: A5 format (21 × 14.8 cm / 8.3 × 5.8 in), bound with a colorful wire. Open, it's the size of an A4 sheet.",
   f4:"Digital: high-resolution PDF to print at home, emailed right after payment.",
   buyTitle:"Choose your calendar", buyText:"Payment happens on Stripe's secure checkout page. Your card details never pass through this site.",
-  pTitle:"Printed calendar", plusShip:"+ shipping",
+  pTitle:"Printed calendar", plusShip:"+ €4 shipping",
   p1:"13 sheets of illustrations and monthly grids with space for notes", p1b:"Size: 21 × 14.8 cm (A5, 8.3 × 5.8 in)", p2:"Wire binding, to use as a notepad or hang on the wall",
-  p3:"Shipping calculated at checkout", p4:"Ships to Portugal, the European Union and Brazil",
+  p3:"Flat €4 shipping to Portugal and the EU", p4:"Ships to Portugal and the European Union",
   buyPrint:"Buy printed calendar", noLink:"The payment link hasn't been set up yet.",
   dTitle:"Digital calendar (PDF)", d1:"High-resolution PDF to print in A4 or A5 (set it when you print)", d1b:"13 sheets of illustrations and monthly grids with space for notes",
-  d2:"Emailed right after payment", d3:"Print at home as often as you like, for personal use", d4:"Available worldwide",
+  d2:"Download link right after payment, also sent by email", d3:"Print at home as often as you like, for personal use", d4:"Available worldwide",
   buyDigital:"Buy digital version", payWith:"Pay with", card:"Card",
   faqTitle:"Questions",
-  q1:"Which countries do you ship the printed calendar to?", a1:"To Portugal, the European Union and Brazil. Shipping is calculated on the checkout page before you confirm your order. For Brazil, customs may charge import tax on delivery, paid by the recipient.",
-  q2:"Can I buy from the US or Brazil?", a2:"From Brazil, yes, both versions: checkout shows the price in your currency and the printed calendar ships from Portugal. From the US and other countries, for now only the digital version is available.",
-  q3:"How do I get the digital version?", a3:"Right after payment you'll get an email with a link to download the PDF. Check your spam folder too.",
+  q1:"Which countries do you ship the printed calendar to?", a1:"To Portugal and the European Union. Shipping is a flat €4 to any of these countries.",
+  q2:"Can I buy from the US or Brazil?", a2:"Yes, the digital version: you get the PDF by email and print it at home or at a local print shop. For now, the printed calendar only ships to Portugal and the European Union.",
+  q3:"How do I get the digital version?", a3:"Right after payment, the confirmation page shows a link to download the PDF. We also email you the link within 2 hours; check your spam folder too.",
   q4:"Can I print the PDF more than once?", a4:"Yes, for personal use: print it again whenever you want to color it anew. Reselling or sharing the file isn't allowed.",
   human2:"illustrations made by a human", lPrivacy:"Privacy policy", lTerms:"Terms of sale", lBook:"Complaints Book (Portugal)",
   altCover:"Cover of the 2027 coloring calendar", altSpread:"Open calendar: January's illustration on top and the month grid below"
@@ -346,6 +373,18 @@ document.querySelectorAll("[data-alt]").forEach(el=>{ PT[el.dataset.alt]=el.alt;
 
 const rail = document.getElementById("rail");
 let lang = "pt";
+
+/* ---- Estatísticas (PostHog). Nunca quebra o site se o PostHog falhar. ---- */
+const PRICES = { impresso: 26.9, digital: 12 };
+let lastSection = null, lastBuy = null, maxMonth = -1;
+function track(ev, props, beacon){
+  if(!window.__calAnalytics) return;
+  try{ posthog.capture(ev, props||{}, beacon?{transport:"sendBeacon"}:undefined); }catch(e){}
+}
+function newRef(){
+  try{ if(crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+  return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);
+}
 
 function renderRail(){
   rail.innerHTML = MONTHS.map((m,i)=>{
@@ -365,11 +404,13 @@ function setLang(l){
   document.getElementById("lang-en").setAttribute("aria-pressed", l==="en");
   document.title = l==="pt"?"Calendário 2027 para colorir":"2027 Coloring Calendar";
   renderRail();
+  if(window.__calAnalytics){ try{ posthog.register({ lang: l }); }catch(e){} }
+  updateAnalyticsToggle();
   try{ localStorage.setItem("cal-lang", l); }catch(e){}
 }
 
-document.getElementById("lang-pt").addEventListener("click",()=>setLang("pt"));
-document.getElementById("lang-en").addEventListener("click",()=>setLang("en"));
+document.getElementById("lang-pt").addEventListener("click",()=>{ if(lang!=="pt") track("language_changed",{from:lang,to:"pt"}); setLang("pt"); });
+document.getElementById("lang-en").addEventListener("click",()=>{ if(lang!=="en") track("language_changed",{from:lang,to:"en"}); setLang("en"); });
 
 const step = ()=> (rail.querySelector(".month")?.offsetWidth||300)+18;
 document.getElementById("prev").addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smooth"}));
@@ -381,7 +422,20 @@ rail.addEventListener("keydown",e=>{
 
 document.querySelectorAll("[data-buy]").forEach(a=>{
   const key = a.dataset.buy, url = STRIPE_LINKS[key];
-  if(url){ a.href = url; }
+  if(url){
+    a.href = url;
+    a.addEventListener("click",()=>{
+      const u = new URL(url);
+      if(lang==="en") u.searchParams.set("locale","en");
+      if(window.__calAnalytics){
+        const ref = newRef();
+        u.searchParams.set("client_reference_id", ref);
+        lastBuy = { product:key, ref, t:Date.now() };
+        track("buy_clicked",{ product:key, price_eur:PRICES[key], checkout_ref:ref, source_section:lastSection }, true);
+      }
+      a.href = u.toString();
+    });
+  }
   else a.addEventListener("click",e=>{ e.preventDefault(); document.querySelector(`[data-notice="${key}"]`).classList.add("on"); });
 });
 
@@ -389,9 +443,84 @@ document.querySelectorAll("[data-legal]").forEach(b=>{
   b.addEventListener("click",()=>{
     const s=document.getElementById(b.dataset.legal), open=!s.classList.contains("on");
     document.querySelectorAll(".legal section").forEach(x=>x.classList.remove("on"));
-    if(open){ s.classList.add("on"); s.scrollIntoView({behavior:"smooth",block:"start"}); }
+    if(open){ s.classList.add("on"); s.scrollIntoView({behavior:"smooth",block:"start"}); track("legal_opened",{doc:b.dataset.legal}); }
   });
 });
+
+/* Ver ou retirar o consentimento das estatísticas (política de privacidade) */
+function updateAnalyticsToggle(){
+  const on = !!window.__calAnalytics;
+  document.querySelectorAll("[data-analytics-toggle]").forEach(b=>{
+    b.textContent = lang==="pt"
+      ? (on ? "Não quero ser medido neste site" : "Estatísticas desativadas neste navegador · voltar a permitir")
+      : (on ? "Don't measure my visits" : "Statistics are off in this browser · allow again");
+  });
+}
+document.querySelectorAll("[data-analytics-toggle]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    if(window.__calAnalytics){
+      try{ posthog.opt_out_capturing(); }catch(e){}
+      try{ localStorage.setItem("cal-analytics-off","1"); }catch(e){}
+      window.__calAnalytics = false;
+      updateAnalyticsToggle();
+    } else {
+      try{ localStorage.removeItem("cal-analytics-off"); }catch(e){}
+      location.reload();
+    }
+  });
+});
+
+if(window.__calAnalytics){
+  // CTAs do topo e mês bloqueado do carrossel
+  document.querySelectorAll(".hero .ctas a.btn").forEach(a=>{
+    a.addEventListener("click",()=>track("cta_clicked",{cta: a.classList.contains("main")?"hero_print":"hero_digital"}));
+  });
+  rail.addEventListener("click",e=>{ if(e.target.closest(".locked")) track("cta_clicked",{cta:"locked_tile"}); });
+
+  // Secções vistas (quando cruzam o meio do ecrã), uma vez cada
+  const SECTIONS = [[".hero","hero"],["#palavras","palavras"],["#como","como"],["#comprar","comprar"],["#duvidas","duvidas"]];
+  const seen = new Set(), t0 = performance.now();
+  if("IntersectionObserver" in window){
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(!en.isIntersecting) return;
+        const name = en.target.dataset.trackSection;
+        lastSection = name;
+        if(seen.has(name)) return;
+        seen.add(name);
+        track("section_viewed",{section:name, seconds_since_load:Math.round((performance.now()-t0)/1000)});
+      });
+    },{rootMargin:"-45% 0px -45% 0px"});
+    SECTIONS.forEach(([sel,name])=>{ const el=document.querySelector(sel); if(el){ el.dataset.trackSection=name; io.observe(el); } });
+  }
+
+  // Carrossel: regista cada novo mês máximo alcançado
+  let navMethod = "swipe", scrollTimer = null;
+  document.getElementById("prev").addEventListener("click",()=>navMethod="button");
+  document.getElementById("next").addEventListener("click",()=>navMethod="button");
+  rail.addEventListener("keydown",()=>navMethod="keyboard");
+  rail.addEventListener("scroll",()=>{
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(()=>{
+      const idx = Math.min(12, Math.round(rail.scrollLeft/step()));
+      if(idx>maxMonth && idx>0){ maxMonth = idx; track("carousel_navigated",{max_month_index:idx, method:navMethod}); }
+      navMethod = "swipe";
+    },400);
+  },{passive:true});
+
+  // Dúvidas abertas
+  document.querySelectorAll("#duvidas details").forEach(d=>{
+    d.addEventListener("toggle",()=>{ if(d.open) track("faq_opened",{question:d.querySelector("summary")?.dataset.t}); });
+  });
+
+  // Voltou do checkout do Stripe com o botão "voltar"
+  window.addEventListener("pageshow",e=>{
+    if(e.persisted && lastBuy){
+      track("checkout_returned",{product:lastBuy.product, checkout_ref:lastBuy.ref, seconds_away:Math.round((Date.now()-lastBuy.t)/1000)});
+      lastBuy = null;
+    }
+  });
+}
 
 let start = "pt";
 try{ const saved=localStorage.getItem("cal-lang"); if(saved) start=saved; else if(!/^pt/i.test(navigator.language||"")) start="en"; }catch(e){}

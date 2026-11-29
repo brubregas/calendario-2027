@@ -17,6 +17,13 @@ const STRIPE_LINKS = {
 
 Para trocar um link, edite esse bloco e faça commit.
 
+Os links de pagamento são públicos por natureza e podem ficar no código. Nunca coloque chaves da API do Stripe (`sk_`, `rk_`, `whsec_`) neste repositório: num site estático, tudo o que está aqui fica visível para qualquer pessoa.
+
+## Vendas
+
+- **Impresso:** envio só para Portugal e países da União Europeia. Os países permitidos e o frete são configurados no Payment Link do impresso, no Stripe.
+- **Digital (PDF):** a página de confirmação do Payment Link mostra o link de download do PDF. A artista envia também o link por email, em até 2 horas após cada venda.
+
 ## Publicação
 
 O site é publicado pelo GitHub Pages a partir da branch `main` (pasta raiz). Cada commit na `main` atualiza o site em cerca de um minuto.
