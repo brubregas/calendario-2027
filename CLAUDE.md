@@ -4,7 +4,9 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 
 ## Arquitetura
 - Um único ficheiro, `index.html`, sem build nem dependências. CSS, JS e imagens (em base64) estão embutidos nele. O ficheiro tem cerca de 700 KB: **não o leia inteiro**. Procure com `grep -n -F` e leia só as linhas de que precisa.
-- Publicado pelo GitHub Pages a partir da `main`, na raiz, com HTTPS obrigatório: https://brubregas.github.io/calendario-2027/. Cada merge na `main` vai para produção em cerca de 1 minuto.
+- Publicado pelo GitHub Pages a partir da `main`, na raiz, com HTTPS obrigatório, no domínio próprio **https://bregasarts.com** (o `www` e o endereço antigo `brubregas.github.io/calendario-2027` redirecionam para ele). Cada merge na `main` vai para produção em cerca de 1 minuto.
+- O ficheiro `CNAME` na raiz (conteúdo: `bregasarts.com`) liga o domínio ao site. **Não o apague** e não abra PRs de um fork desatualizado sem ele: sem este ficheiro o domínio deixa de funcionar.
+- O DNS está na Wix (Domínios → Manage DNS Records): quatro registos A para `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`, um CNAME `www` → `brubregas.github.io` e o TXT `_github-pages-challenge-brubregas` que verifica o domínio na conta do GitHub. Não apague o TXT.
 - Bilingue PT/EN. O PT está no HTML (`data-t="chave"`). O EN está no objeto de traduções dentro do `<script>`, com as mesmas chaves. Blocos longos (termos, privacidade) usam `data-lang="pt"` e `data-lang="en"`. **Qualquer mudança de texto tem de ser feita nas duas línguas.**
 - Os links de pagamento estão em `STRIPE_LINKS`, no início do `<script>`. Se um link estiver vazio, o botão mostra o aviso `noLink`.
 

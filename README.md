@@ -26,6 +26,8 @@ Os links de pagamento são públicos por natureza e podem ficar no código. Nunc
 
 ## Publicação
 
-O site é publicado pelo GitHub Pages a partir da branch `main` (pasta raiz). Cada commit na `main` atualiza o site em cerca de um minuto.
+O site é publicado pelo GitHub Pages a partir da branch `main` (pasta raiz), no endereço **https://bregasarts.com**. Cada commit na `main` atualiza o site em cerca de um minuto.
+
+O domínio é configurado pelo ficheiro `CNAME` na raiz do repositório e pelos registos de DNS na Wix. Não apague o `CNAME`.
 
 Para ver localmente, basta abrir `index.html` no navegador.
