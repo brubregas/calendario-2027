@@ -15,7 +15,7 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 |---|---|---|
 | Preço | 26,90 € | 12 € |
 | Envio | fixo de 4 €, só para PT e os 27 países da UE | — |
-| Entrega | em até 7 dias úteis, a partir de 15/12/2026 | link do Proton Drive com senha na página de confirmação do Stripe, e também por email em até 2 h |
+| Entrega | em até 7 dias úteis, a partir de 15/12/2026 | link do Proton Drive com senha **só** na página de confirmação do Stripe (sem email automático nem manual); acesso garantido por 1 ano, a pedido por email |
 | Payment Link | `plink_1UgSIdHlx6fsePRQcHsfa83K` (`buy.stripe.com/28E00j…`) | `plink_1UgSu9Hlx6fsePRQMu3fveZy` (`buy.stripe.com/4gM00j…`) |
 
 - O Brasil e o resto do mundo compram **só o digital**. Não volte a pôr "envio para o Brasil": isso já foi revertido por engano uma vez (commit `4f7c825`).
@@ -27,6 +27,7 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 - Há um MCP do Stripe disponível (`claude mcp add --scope user --transport http stripe https://mcp.stripe.com`). Use `list_available_accounts_or_orgs` para confirmar se está em live ou em teste.
 - **Escritas em live** (editar links, preços, reembolsos) só com pedido explícito do utilizador. Leia o estado antes de alterar.
 - A senha e o link do PDF ficam **só** na mensagem de confirmação do Payment Link do digital. Nunca os ponha no repositório.
+- Essa mensagem (`after_completion.hosted_confirmation.custom_message`) aceita no máximo **500 caracteres**, link e senha incluídos, e é texto simples: só as quebras de linha são respeitadas. Tem PT e EN no mesmo texto e promete acesso garantido por 1 ano.
 - Reembolsos: pelo painel (Payments → Refund) ou pela API (`PostRefunds` com o `payment_intent`). A taxa do Stripe não é devolvida.
 
 ## Estatísticas (PostHog)

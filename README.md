@@ -22,7 +22,7 @@ Os links de pagamento são públicos por natureza e podem ficar no código. Nunc
 ## Vendas
 
 - **Impresso:** envio só para Portugal e países da União Europeia. Os países permitidos e o frete são configurados no Payment Link do impresso, no Stripe.
-- **Digital (PDF):** a página de confirmação do Payment Link mostra o link de download do PDF. A artista envia também o link por email, em até 2 horas após cada venda.
+- **Digital (PDF):** a página de confirmação do Payment Link mostra o link de download do PDF e a senha. Não há envio por email: quem perder o acesso escreve para bregas.arts@gmail.com, e o acesso fica garantido por 1 ano após a compra.
 
 ## Publicação
 
