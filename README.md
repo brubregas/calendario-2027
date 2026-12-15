@@ -21,7 +21,8 @@ Os links de pagamento são públicos por natureza e podem ficar no código. Nunc
 
 ## Vendas
 
-- **Impresso:** envio só para Portugal e países da União Europeia. Os países permitidos e o frete são configurados no Payment Link do impresso, no Stripe.
+- **Impresso:** envio para Portugal, os países da União Europeia (4,80 €, até 7 dias úteis) e o Brasil (R$ 30, até 20 dias úteis). Os países permitidos e o frete são configurados no Payment Link do impresso, no Stripe.
+- **Brasil:** os dois produtos são cobrados em reais, com Pix ou cartão: R$ 48 o digital e R$ 120 o impresso. Não há parcelamento.
 - **Digital (PDF):** a página de confirmação do Payment Link mostra o link de download do PDF e a senha. Não há envio por email: quem perder o acesso escreve para bregas.arts@gmail.com, e o acesso fica garantido por 1 ano após a compra.
 
 ## Publicação

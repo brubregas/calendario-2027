@@ -13,12 +13,15 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 ## Regras de negócio atuais
 | | Impresso | Digital (PDF) |
 |---|---|---|
-| Preço | 26,90 € | 12 € |
-| Envio | fixo de 4 €, só para PT e os 27 países da UE | — |
-| Entrega | em até 7 dias úteis, a partir de 15/12/2026 | link do Proton Drive com senha **só** na página de confirmação do Stripe (sem email automático nem manual); acesso garantido por 1 ano, a pedido por email |
-| Payment Link | `plink_1UgSIdHlx6fsePRQcHsfa83K` (`buy.stripe.com/28E00j…`) | `plink_1UgSu9Hlx6fsePRQMu3fveZy` (`buy.stripe.com/4gM00j…`) |
+| Preço | 26,90 € (no Brasil, R$ 120) | 12 € (no Brasil, R$ 48) |
+| Envio | fixo: 4,80 € para PT e os 27 países da UE, R$ 30 para o Brasil (tarifa `shr_1Un07SHlx6fsePRQ69b07QE1`) | — |
+| Entrega | em até 7 dias úteis (UE) ou 20 dias úteis (Brasil), a partir de 15/12/2026 | link do Proton Drive com senha **só** na página de confirmação do Stripe (sem email automático nem manual); acesso garantido por 1 ano, a pedido por email |
+| Payment Link | `plink_1Un07qHlx6fsePRQEJ2xcgkl` (`buy.stripe.com/6oUbJ1…`), preço `price_1Un03RHlx6fsePRQFMC97p82` | `plink_1UgSu9Hlx6fsePRQMu3fveZy` (`buy.stripe.com/4gM00j…`) |
 
-- O Brasil e o resto do mundo compram **só o digital**. Não volte a pôr "envio para o Brasil": isso já foi revertido por engano uma vez (commit `4f7c825`).
+- Desde 15/12/2026 o impresso também é enviado para o **Brasil**, por decisão da artista. O resto do mundo (EUA incluídos) compra **só o digital**.
+- Quem compra do Brasil paga em **reais**, com Pix ou cartão: os preços têm `currency_options` em BRL e o Stripe escolhe a moeda pelo país do comprador. **Não há parcelamento**: o Stripe só o oferece a contas registadas no Brasil.
+- Um valor em `currency_options` **não pode ser alterado nem apagado** depois de gravado. Para mudar um preço em reais, crie um preço novo e um Payment Link novo, troque o link em `STRIPE_LINKS` e desative o link antigo. As tarifas de envio também não mudam: crie uma nova, com EUR como moeda principal e BRL como moeda extra. O conector do Stripe não lê nem cria tarifas de envio; isso faz-se no painel.
+- O link antigo do impresso (`plink_1UgSIdHlx6fsePRQcHsfa83K`, 26,90 € + 4 €) foi substituído e deve estar desativado.
 - Os chips de pagamento do site têm de corresponder ao que está ativo na conta: Cartão, MB WAY, Pix e Apple Pay. O Google Pay **não** está disponível.
 - O preço, os países e o envio têm de estar iguais **no site e no Stripe**. Se mudar um, mude o outro.
 
