@@ -45,6 +45,8 @@ Regras:
 - [ ] Os métodos de pagamento ativos batem com os chips do site: Cartão, MB WAY, Pix e Apple Pay. Se algum sair ou entrar, mude os chips.
 - [ ] Os fretes antigos (`shr_1UgTBo…` de 4 € e `shr_1Umzzt…` só em R$) estão arquivados.
 
+- [ ] Os dois Payment Links continuam com o campo `newsletter` no checkout. A newsletter só vai para quem respondeu `sim`, e cada email tem link para sair.
+
 ### Entrega do digital (Proton Drive)
 - [ ] O link abre numa **janela privada**, a senha funciona e o PDF baixa.
 - [ ] É a **versão final** do PDF. Se substituiu o ficheiro, foi como nova versão, para o link não mudar.

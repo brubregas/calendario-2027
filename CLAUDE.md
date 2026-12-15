@@ -24,6 +24,7 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 - Um valor em `currency_options` **não pode ser alterado nem apagado** depois de gravado. Para mudar um preço em reais, crie um preço novo e um Payment Link novo, troque o link em `STRIPE_LINKS` e desative o link antigo. As tarifas de envio também não mudam: crie uma nova, com EUR como moeda principal e BRL como moeda extra. O conector do Stripe não lê nem cria tarifas de envio; isso faz-se no painel.
 - No impresso, o comprador escolhe de **1 a 4 unidades** por pedido (era 1 a 20). O frete é fixo **por pedido**, não por unidade, e 4 calendários cabem no mesmo envio. O digital é sempre 1 unidade.
 - O link antigo do impresso (`plink_1UgSIdHlx6fsePRQcHsfa83K`, 26,90 € + 4 €) foi substituído e deve estar desativado.
+- Os dois Payment Links têm um campo obrigatório no checkout, `newsletter` ("Novidades por email? / News by email?", opções `sim` e `nao`, sem valor pré-escolhido). A resposta fica em cada sessão do Stripe (`custom_fields`). Só se envia newsletter a quem respondeu `sim`, com link para sair em cada email; a política de privacidade (PT e EN) explica isto. Se criar um Payment Link novo, copie este campo. Emails sobre a encomenda (envio, fatura, acesso ao PDF) não precisam deste consentimento.
 - Os chips de pagamento do site têm de corresponder ao que está ativo na conta: Cartão, MB WAY, Pix e Apple Pay. O Google Pay **não** está disponível.
 - O preço, os países e o envio têm de estar iguais **no site e no Stripe**. Se mudar um, mude o outro.
 
