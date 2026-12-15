@@ -192,8 +192,8 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
       <h1 data-t="h1">Um ano para colorir, uma palavra por mês</h1>
       <p class="lede" data-t="lede">Um calendário 2027 desenhado à mão: 12 ilustrações para colorir, cada uma com uma palavra de intenção para acompanhar o ciclo do ano.</p>
       <div class="ctas">
-        <a class="btn main" href="#comprar"><span data-t="ctaPrint">Comprar calendário impresso</span><span class="price">· 26,90 €</span></a>
-        <a class="btn" href="#comprar"><span data-t="ctaDigital">Comprar versão digital</span><span class="price">· 12 €</span></a>
+        <a class="btn main" href="#comprar"><span data-t="ctaPrint">Comprar calendário impresso</span><span class="price" data-price="impresso">· 26,90 €</span></a>
+        <a class="btn" href="#comprar"><span data-t="ctaDigital">Comprar versão digital</span><span class="price" data-price="digital">· 12 €</span></a>
       </div>
       <p class="tiny" data-t="human">ilustrações feitas por humano · @brubregas</p>
     </div>
@@ -239,7 +239,7 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
     <div class="cards">
       <article class="card">
         <h3 data-t="pTitle">Calendário impresso</h3>
-        <div class="prices"><span class="now">26,90 €</span><span class="plus" data-t="plusShip">+ 4,80 € de envio</span></div>
+        <div class="prices"><span class="now" data-price="impresso">26,90 €</span><span class="plus" data-t="plusShip">+ 4,80 € de envio</span></div>
         <ul>
           <li data-t="p1">13 folhas de ilustrações e grades do mês com espaço para notas</li>
           <li data-t="p1b">Dimensões: 21 × 14,8 cm (A5)</li>
@@ -252,7 +252,7 @@ footer button.link:focus-visible{outline:3px solid var(--p)}
       </article>
       <article class="card digital">
         <h3 data-t="dTitle">Calendário digital (PDF)</h3>
-        <div class="prices"><span class="now">12 €</span></div>
+        <div class="prices"><span class="now" data-price="digital">12 €</span></div>
         <ul>
           <li data-t="d1">PDF em alta resolução para impressão em A4 ou A5 (configure na hora de imprimir)</li>
           <li data-t="d1b">13 folhas de ilustrações e grades do mês com espaço para notas</li>
@@ -376,6 +376,23 @@ let lang = "pt";
 
 /* ---- Estatísticas (PostHog). Nunca quebra o site se o PostHog falhar. ---- */
 const PRICES = { impresso: 26.9, digital: 12 };
+
+/* ---- Moeda mostrada: reais para quem está no Brasil (pelo fuso horário do aparelho),
+   euros para os outros. Não guarda nada nem chama a rede. O Stripe decide a moeda
+   do checkout pelo país do comprador; isto só antecipa o que ele vai ver. ---- */
+const BR_TZ = /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Santarem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Eirunepe|Noronha)$/;
+let CUR = "eur";
+try{ if(BR_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone||"")) CUR = "brl"; }catch(e){}
+const SHOW = { eur:{ impresso:"26,90 €", digital:"12 €" }, brl:{ impresso:"R$ 120", digital:"R$ 48" } };
+const SHIP_BRL = { pt:"+ R$ 30 de frete", en:"+ R$30 shipping" };
+function applyCurrency(){
+  document.querySelectorAll("[data-price]").forEach(el=>{
+    let v = SHOW[CUR][el.dataset.price];
+    if(CUR==="brl" && lang==="en") v = v.replace("R$ ","R$");
+    el.textContent = el.classList.contains("price") ? "· "+v : v;
+  });
+  if(CUR==="brl") document.querySelectorAll('[data-t="plusShip"]').forEach(el=>{ el.textContent = SHIP_BRL[lang]; });
+}
 let lastSection = null, lastBuy = null, maxMonth = -1;
 function track(ev, props, beacon){
   if(!window.__calAnalytics) return;
@@ -398,6 +415,7 @@ function setLang(l){
   const dict = l==="pt"?PT:EN;
   document.documentElement.lang = l==="pt"?"pt":"en";
   document.querySelectorAll("[data-t]").forEach(el=>{ const v=dict[el.dataset.t]; if(v!=null) el.textContent=v; });
+  applyCurrency();
   document.querySelectorAll("[data-alt]").forEach(el=>{ el.alt=dict[el.dataset.alt]; });
   document.querySelectorAll("[data-lang]").forEach(el=>{ el.hidden = el.dataset.lang!==l; });
   document.getElementById("lang-pt").setAttribute("aria-pressed", l==="pt");
@@ -431,7 +449,7 @@ document.querySelectorAll("[data-buy]").forEach(a=>{
         const ref = newRef();
         u.searchParams.set("client_reference_id", ref);
         lastBuy = { product:key, ref, t:Date.now() };
-        track("buy_clicked",{ product:key, price_eur:PRICES[key], checkout_ref:ref, source_section:lastSection }, true);
+        track("buy_clicked",{ product:key, price_eur:PRICES[key], currency_shown:CUR, checkout_ref:ref, source_section:lastSection }, true);
       }
       a.href = u.toString();
     });

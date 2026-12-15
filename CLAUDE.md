@@ -20,6 +20,7 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 
 - Desde 15/12/2026 o impresso também é enviado para o **Brasil**, por decisão da artista. O resto do mundo (EUA incluídos) compra **só o digital**.
 - Quem compra do Brasil paga em **reais**, com Pix ou cartão: os preços têm `currency_options` em BRL e o Stripe escolhe a moeda pelo país do comprador. **Não há parcelamento**: o Stripe só o oferece a contas registadas no Brasil.
+- O site mostra **reais a quem está no Brasil** e euros aos outros. A deteção é pelo fuso horário do aparelho (`BR_TZ`, sem rede nem cookies). Os preços mostrados estão em `SHOW` e são aplicados por `applyCurrency()` aos elementos com `data-price`, e ao `plusShip` em reais. Se mudar um preço, mude também `SHOW`. É só uma antecipação: quem decide a moeda do checkout é o Stripe, pelo país do comprador. O evento `buy_clicked` leva também `currency_shown` (`eur` ou `brl`).
 - Um valor em `currency_options` **não pode ser alterado nem apagado** depois de gravado. Para mudar um preço em reais, crie um preço novo e um Payment Link novo, troque o link em `STRIPE_LINKS` e desative o link antigo. As tarifas de envio também não mudam: crie uma nova, com EUR como moeda principal e BRL como moeda extra. O conector do Stripe não lê nem cria tarifas de envio; isso faz-se no painel.
 - O link antigo do impresso (`plink_1UgSIdHlx6fsePRQcHsfa83K`, 26,90 € + 4 €) foi substituído e deve estar desativado.
 - Os chips de pagamento do site têm de corresponder ao que está ativo na conta: Cartão, MB WAY, Pix e Apple Pay. O Google Pay **não** está disponível.
@@ -39,7 +40,7 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 - O PostHog não carrega em `file://`, em `localhost`, com "Do Not Track" ligado, nem se o visitante clicou em "Não quero ser medido" (botão `[data-analytics-toggle]` na política de privacidade).
 - Use sempre `track(evento, props)`. Este helper não faz nada quando as estatísticas estão desligadas e nunca quebra o site.
 - Eventos personalizados:
-  - `buy_clicked` (product, price_eur, checkout_ref, source_section)
+  - `buy_clicked` (product, price_eur, currency_shown, checkout_ref, source_section)
   - `cta_clicked` (hero_print / hero_digital / locked_tile)
   - `section_viewed`
   - `carousel_navigated`
