@@ -39,7 +39,7 @@ Regras:
 - [ ] A chave SSH do Mac (`brubregas-mac`) continua na conta do GitHub. Se trocar de computador, crie uma nova.
 
 ### Stripe
-- [ ] A verificação de identidade está **verificada** (não "unverified"). Sem isso, o Stripe pode reter pagamentos.
+- [ ] Em Configurações → Empresa → **Status da conta**, não há tarefas ativas, e Pagamentos e Payouts aparecem como ativos.
 - [ ] A conta bancária dos pagamentos (payouts) está certa e os pagamentos estão a chegar.
 - [ ] As notificações de venda estão ligadas para o email dela, e os recibos para o comprador também.
 - [ ] Os métodos de pagamento ativos batem com os chips do site: Cartão, MB WAY, Pix e Apple Pay. Se algum sair ou entrar, mude os chips.
