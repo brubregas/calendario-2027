@@ -15,7 +15,7 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 |---|---|---|
 | Preço | 26,90 € (no Brasil, R$ 120) | 12 € (no Brasil, R$ 48) |
 | Envio | fixo: 4,80 € para PT e os 27 países da UE, R$ 30 para o Brasil (tarifa `shr_1Un07SHlx6fsePRQ69b07QE1`) | — |
-| Entrega | em até 7 dias úteis (UE) ou 20 dias úteis (Brasil), a partir de 15/12/2026 | link do Proton Drive com senha **só** na página de confirmação do Stripe (sem email automático nem manual); acesso garantido por 1 ano, a pedido por email |
+| Entrega | em até 7 dias úteis (UE) ou 20 dias úteis (Brasil), a partir de 28/12/2026 (data de início dos envios) | link do Proton Drive com senha **só** na página de confirmação do Stripe (sem email automático nem manual); acesso garantido por 1 ano, a pedido por email |
 | Payment Link | `plink_1Un07qHlx6fsePRQEJ2xcgkl` (`buy.stripe.com/6oUbJ1…`), preço `price_1Un03RHlx6fsePRQFMC97p82` | `plink_1UgSu9Hlx6fsePRQMu3fveZy` (`buy.stripe.com/4gM00j…`) |
 
 - Desde 15/12/2026 o impresso também é enviado para o **Brasil**, por decisão da artista. O resto do mundo (EUA incluídos) compra **só o digital**.
