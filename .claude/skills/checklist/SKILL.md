@@ -63,8 +63,11 @@ Regras:
 - [ ] Os custos reais dos Correios/CTT continuam cobertos por 4,80 € e R$ 30. Se mudarem, é preciso uma tarifa de envio nova (ver CLAUDE.md).
 
 ### Fiscal
-- [ ] Cada venda tem **fatura emitida em software certificado pela AT**. O recibo do Stripe não serve como fatura.
-- [ ] Ela sabe se precisa de cobrar IVA (limite de isenção e vendas para outros países da UE). Se passar a cobrar, o Stripe Tax precisa de registos e o site e os termos têm de mudar.
+- [ ] A atividade está aberta nas Finanças (Portal → Atividade Exercida, sem data de cessação), com IVA isento pelo art. 53.º.
+- [ ] Cada venda tem **fatura**, emitida no Portal das Finanças até 5 dias úteis após o pagamento, e o PDF foi enviado ao comprador. O recibo do Stripe não serve como fatura.
+- [ ] O total vendido no ano está abaixo de 15.000 € (limite da isenção de IVA). Se passar, ver as regras do art. 53.º.
+- [ ] Na Segurança Social Direta: confirmar a isenção de contribuições ou entregar a declaração trimestral.
+- [ ] Vendas para outros países da UE abaixo de 10.000 €/ano (acima disso entra o regime OSS). Não fazer o cadastro no Stripe Tax enquanto estiver isenta de IVA.
 
 ### Estatísticas (PostHog)
 - [ ] O projeto PostHog (EU, id `373853`) continua a receber visitas. Se parou, ver se o snippet do `<head>` ainda lá está.

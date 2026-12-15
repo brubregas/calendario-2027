@@ -28,6 +28,11 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 - Os chips de pagamento do site têm de corresponder ao que está ativo na conta: Cartão, MB WAY, Pix e Apple Pay. O Google Pay **não** está disponível.
 - O preço, os países e o envio têm de estar iguais **no site e no Stripe**. Se mudar um, mude o outro.
 
+## Conteúdo do site
+- O calendário é todo em **português do Brasil**, em qualquer país de compra. O site diz isso nos dois cartões de compra (`lang1`, `lang2`), na dúvida `q5`/`a5` e na bolinha com a bandeira do Brasil da secção "Como é" (`f5`).
+- A espiral do calendário impresso é **branca**. O mockup da secção "Como é" (imagem `.spread`, WebP com fundo transparente sobre a faixa preta) mostra a página de junho ("Curiosidade"), tirada do PDF final, com os anéis redesenhados em branco.
+- Os meses de junho a dezembro aparecem "bloqueados" na galeria de ilustrações, mas o mockup revela a palavra de junho.
+
 ## Stripe
 - Conta live: `acct_1UgRwWHlx6fsePRQ`. Existe também um sandbox com dados antigos, que não refletem a produção.
 - Há um MCP do Stripe disponível (`claude mcp add --scope user --transport http stripe https://mcp.stripe.com`). Use `list_available_accounts_or_orgs` para confirmar se está em live ou em teste.
@@ -67,4 +72,5 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 ## Pendências conhecidas (fora do código)
 - A verificação de identidade da artista está "unverified" no Stripe. É preciso reenviar o documento.
 - Ativar no painel do Stripe as notificações de venda e os recibos para o comprador.
-- As faturas têm de ser emitidas em software certificado pela AT, porque o recibo do Stripe não serve como fatura.
+- Cada venda precisa de uma fatura, emitida até 5 dias úteis após o pagamento. Até 50.000 €/ano pode ser no Portal das Finanças (Faturas e Recibos); acima disso, em software certificado pela AT. O recibo do Stripe não serve como fatura. A fatura não é enviada automaticamente: a artista envia o PDF ao comprador.
+- A artista está isenta de IVA (art. 53.º do CIVA). **Não** adicione o cadastro de Portugal no Stripe Tax nem ative a cobrança de IVA sem pedido explícito: o Stripe começaria a cobrar IVA, e os preços em euros são tratados como finais.
