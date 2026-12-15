@@ -415,7 +415,7 @@ function renderRail(){
   rail.innerHTML = MONTHS.map((m,i)=>{
     const month = lang==="pt"?m[0]:m[2], word = lang==="pt"?m[1]:m[3];
     return `<figure class="month" style="margin:0"><img src="${IMGS[i]}" loading="lazy" width="560" height="400" alt="${month}: ${word}"><div><b>${word}</b><span>${month}</span></div></figure>`;
-  }).join("") + `<a class="month locked" href="#comprar"><span class="lockArt" aria-hidden="true"><svg viewBox="0 0 64 72"><path d="M18 32V22a14 14 0 0 1 28 0v10" fill="none" stroke="#151515" stroke-width="5" stroke-linecap="round"/><rect x="8" y="30" width="48" height="38" rx="10" fill="#fdf200" stroke="#151515" stroke-width="4"/><circle cx="32" cy="46" r="5" fill="#151515"/><path d="M32 49v9" stroke="#151515" stroke-width="5" stroke-linecap="round"/></svg><span class="q">${lang==="pt"?"junho → dezembro":"June → December"}</span></span><div><b>${lang==="pt"?"Compre para descobrir as outras 7 palavras":"Buy to discover the other 7 words"}</b></div></a>`;
+  }).join("") + `<a class="month locked" href="#comprar"><span class="lockArt" aria-hidden="true"><svg viewBox="0 0 64 72"><path d="M18 32V22a14 14 0 0 1 28 0v10" fill="none" stroke="#151515" stroke-width="5" stroke-linecap="round"/><rect x="8" y="30" width="48" height="38" rx="10" fill="#fdf200" stroke="#151515" stroke-width="4"/><circle cx="32" cy="46" r="5" fill="#151515"/><path d="M32 49v9" stroke="#151515" stroke-width="5" stroke-linecap="round"/></svg><span class="q">${lang==="pt"?"junho → dezembro":"June → December"}</span></span><div><b>${lang==="pt"?"Compre para descobrir todas as palavras de 2027":"Buy to discover all the words of 2027"}</b></div></a>`;
 }
 
 function setLang(l){
