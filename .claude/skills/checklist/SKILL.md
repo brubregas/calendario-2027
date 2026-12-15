@@ -41,7 +41,7 @@ Regras:
 ### Stripe
 - [ ] Em Configurações → Empresa → **Status da conta**, não há tarefas ativas, e Pagamentos e Payouts aparecem como ativos.
 - [ ] A conta bancária dos pagamentos (payouts) está certa e os pagamentos estão a chegar.
-- [ ] As notificações de venda estão ligadas para o email dela, e os recibos para o comprador também.
+- [ ] Os recibos para o comprador continuam ligados (Empresa → E-mails de clientes) e as notificações de venda estão ligadas para o email dela (Configurações pessoais → Comunicações).
 - [ ] Os métodos de pagamento ativos batem com os chips do site: Cartão, MB WAY, Pix e Apple Pay. Se algum sair ou entrar, mude os chips.
 - [ ] Os fretes antigos (`shr_1UgTBo…` de 4 € e `shr_1Umzzt…` só em R$) estão arquivados.
 
