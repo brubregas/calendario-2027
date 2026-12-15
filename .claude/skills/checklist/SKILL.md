@@ -43,7 +43,7 @@ Regras:
 - [ ] A conta bancária dos pagamentos (payouts) está certa e os pagamentos estão a chegar.
 - [ ] Os recibos para o comprador continuam ligados (Empresa → E-mails de clientes) e as notificações de venda estão ligadas para o email dela (Configurações pessoais → Comunicações).
 - [ ] Os métodos de pagamento ativos batem com os chips do site: Cartão, MB WAY, Pix e Apple Pay. Se algum sair ou entrar, mude os chips.
-- [ ] Os fretes antigos (`shr_1UgTBo…` de 4 € e `shr_1Umzzt…` só em R$) estão arquivados.
+- [ ] Em Tarifas de envio, o único frete ativo é o `shr_1Un07S…` (4,80 € / R$ 30). Os antigos foram arquivados em 15/12/2026.
 
 - [ ] Os dois Payment Links continuam com o campo `newsletter` no checkout. A newsletter só vai para quem respondeu `sim`, e cada email tem link para sair.
 
