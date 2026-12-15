@@ -71,6 +71,6 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 
 ## Pendências conhecidas (fora do código)
 - A pessoa na conta Stripe aparece como "unverified" na API, mas em 15/12/2026 o painel (Configurações → Empresa → Status da conta) não tinha tarefas ativas e pagamentos, Pix, MB WAY e payouts estavam ativos. Só Cartes Bancaires e Scalapay estão suspensos, e não fazem falta. Se o Stripe abrir uma tarefa nessa página, trate-a logo.
-- Os recibos do Stripe para o comprador estão ligados (Configurações → Empresa → E-mails de clientes). Falta ligar as notificações de venda para a artista (perfil → Configurações pessoais → Comunicações).
+- Os recibos do Stripe para o comprador estão ligados (Configurações → Empresa → E-mails de clientes). As notificações de venda para a artista também estão ligadas (perfil → Comunicações → Transactions and Balances → "Successful payment receipt" por e-mail).
 - Cada venda precisa de uma fatura, emitida até 5 dias úteis após o pagamento. Até 50.000 €/ano pode ser no Portal das Finanças (Faturas e Recibos); acima disso, em software certificado pela AT. O recibo do Stripe não serve como fatura. A fatura não é enviada automaticamente: a artista envia o PDF ao comprador.
 - A artista está isenta de IVA (art. 53.º do CIVA). **Não** adicione o cadastro de Portugal no Stripe Tax nem ative a cobrança de IVA sem pedido explícito: o Stripe começaria a cobrar IVA, e os preços em euros são tratados como finais.
