@@ -68,7 +68,6 @@ Regras:
 - [ ] O projeto PostHog (EU, id `373853`) continua a receber visitas. Se parou, ver se o snippet do `<head>` ainda lá está.
 
 ### Pessoas e outros
-- [ ] O Vinicius (`vlsouza`) sabe que tem de atualizar o fork antes de abrir um PR, para não apagar o ficheiro CNAME.
 - [ ] **Fim da época:** a partir de meados de 2027, decidir até quando vende o calendário 2027 e, no fim, desativar os links no Stripe (com mensagem a apontar para o calendário seguinte, se houver).
 
 ## 3. Lembretes para quando mudar alguma coisa
