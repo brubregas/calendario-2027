@@ -30,8 +30,8 @@ Landing page de venda do calendário 2027 ilustrado da artista @brubregas (Bru B
 
 ## Conteúdo do site
 - O calendário é todo em **português do Brasil**, em qualquer país de compra. O site diz isso nos dois cartões de compra (`lang1`, `lang2`), na dúvida `q5`/`a5` e na bolinha com a bandeira do Brasil da secção "Como é" (`f5`).
-- A espiral do calendário impresso é **branca**. O mockup da secção "Como é" (imagem `.spread`, WebP com fundo transparente sobre a faixa preta) mostra a página de junho ("Curiosidade"), tirada do PDF final, com os anéis redesenhados em branco.
-- Os meses de junho a dezembro aparecem "bloqueados" na galeria de ilustrações, mas o mockup revela a palavra de junho.
+- A espiral do calendário impresso é **branca**. O mockup da secção "Como é" (imagem `.spread`, WebP com fundo transparente sobre a faixa preta) mostra a página de maio ("Cultivo"), tirada do PDF final, com os anéis redesenhados em branco.
+- Os meses de junho a dezembro aparecem "bloqueados" na galeria de ilustrações. O mockup mostra maio (desde 27/12/2026; antes mostrava junho), para não revelar nenhuma palavra de junho a dezembro.
 
 ## Stripe
 - Conta live: `acct_1UgRwWHlx6fsePRQ`. Existe também um sandbox com dados antigos, que não refletem a produção.
